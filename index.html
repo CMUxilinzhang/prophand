@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PropHand: A Force-Aware Open-Source Dexterous Robot Hand</title>
+  <meta name="description" content="PropHand is an open-source, tendon-driven dexterous robot hand that makes force-aware manipulation accessible, reproducible, and practical for learning-based research.">
+
+  <!-- Open Graph / social preview -->
+  <meta property="og:title" content="PropHand: A Force-Aware Open-Source Dexterous Robot Hand">
+  <meta property="og:description" content="A low-cost, tendon-driven dexterous hand with high-frequency proprioceptive joint-torque sensing and force control — no tactile skins required.">
+  <meta property="og:image" content="static/images/hand_pic.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <!-- MathJax for equations -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+
+<body>
+
+<!-- CMU tartan top strip -->
+<div class="tartan-strip"></div>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">PropHand</h1>
+          <h2 class="subtitle is-3 publication-subtitle">A Force-Aware Open-Source Dexterous Robot Hand</h2>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="#" target="_blank">Qiushi Zhang</a><sup>1†</sup>,
+            </span>
+            <span class="author-block">
+              <a href="#" target="_blank">Xilin Zhang</a><sup>1†</sup>,
+            </span>
+            <span class="author-block">
+              <a href="#" target="_blank">Jeffrey Ichnowski</a><sup>2*</sup>
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Department of Mechanical Engineering, Carnegie Mellon University</span><br>
+            <span class="author-block"><sup>2</sup>Robotics Institute, Carnegie Mellon University</span>
+          </div>
+
+          <div class="is-size-6 publication-authors" style="margin-top:.4rem;">
+            <span class="author-block"><sup>†</sup>Equal contribution&nbsp;&nbsp;&nbsp;<sup>*</sup>Corresponding author</span>
+          </div>
+
+          <div class="is-size-5 publication-venue">
+            <span class="venue-badge">IROS 2026 (under review)</span>
+          </div>
+
+          <!-- Link buttons -->
+          <div class="publication-links">
+            <span class="link-block">
+              <a href="static/PropHand.pdf" class="external-link button is-rounded is-dark" target="_blank">
+                <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                <span>Paper</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="ARXIV_LINK_HERE" class="external-link button is-rounded is-dark" target="_blank">
+                <span class="icon"><i class="ai ai-arxiv"></i></span>
+                <span>arXiv</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="CODE_REPO_LINK_HERE" class="external-link button is-rounded is-dark" target="_blank">
+                <span class="icon"><i class="fab fa-github"></i></span>
+                <span>Code</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="VIDEO_LINK_HERE" class="external-link button is-rounded is-dark" target="_blank">
+                <span class="icon"><i class="fab fa-youtube"></i></span>
+                <span>Video</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="HARDWARE_LINK_HERE" class="external-link button is-rounded is-dark" target="_blank">
+                <span class="icon"><i class="fas fa-wrench"></i></span>
+                <span>Hardware / BOM</span>
+              </a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TEASER ===================== -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <img src="static/images/hand_pic.png" alt="PropHand hardware overview" class="teaser-img">
+      <h2 class="subtitle has-text-centered">
+        <strong>PropHand</strong> is a low-cost, open-source, tendon-driven dexterous hand for force-aware manipulation —
+        enabling accurate contact-force estimation and control from <strong>proprioceptive motor-current sensing</strong>,
+        without dedicated tactile sensors.
+      </h2>
+
+      <!-- teaser task strip -->
+      <div class="columns is-mobile teaser-strip">
+        <div class="column">
+          <img src="static/images/nut_turning_teaser.png" alt="Nut turning">
+          <p class="teaser-cap">Nut turning</p>
+        </div>
+        <div class="column">
+          <img src="static/images/drill_grasp_teaser.png" alt="Tool interaction">
+          <p class="teaser-cap">Tool interaction</p>
+        </div>
+        <div class="column">
+          <img src="static/images/scissor_grasp_teaser.png" alt="Everyday grasp">
+          <p class="teaser-cap">Everyday grasp</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABSTRACT ===================== -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Dexterous manipulation is essential for general-purpose robots, but scaling learning-based policies to
+            contact-rich tasks is bottlenecked by hardware that is either expensive to instrument or poorly suited
+            for force-aware control. Cost-effective force sensing is critical for robot policy learning, yet most
+            open-source dexterous hands lack reliable joint-torque sensing and control due to underactuation,
+            nonlinear transmissions, high gear ratios that limit backdrivability, and commodity-electronics constraints.
+          </p>
+          <p>
+            We present <strong>PropHand</strong>, an open-source tendon-driven dexterous hand that makes force-aware
+            manipulation accessible, reproducible, and practical for learning-based research. PropHand combines
+            mechanically transparent tendon routing with a near-linear actuator-to-joint mapping for consistent
+            calibration and low-bias force inference from motor current, while a low gear ratio and torque-controlled
+            actuation improve backdrivability and enable high-frequency proprioceptive joint-torque sensing without
+            tactile skins.
+          </p>
+          <p>
+            In experiments, PropHand estimates contact force from motor current over a 1.47–3.43&nbsp;N range
+            (150–350&nbsp;g calibrated masses) with an average error of <strong>6.81%</strong>, achieves a repeatability
+            of <strong>3.0%</strong> coefficient of variation (standard deviation 0.08&nbsp;N) at a fixed load, and
+            regulates target contact forces from 0.5 to 4.0&nbsp;N with an average steady-state error of
+            <strong>2.94%</strong>. We further demonstrate dynamic and compliant behaviors including nut turning,
+            compliant cup grasping, keyboard tapping, and disturbance-aware reflexive avoidance.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HIGHLIGHTS ===================== -->
+<section class="section highlight-section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column has-text-centered stat-card">
+        <p class="stat-number">&lt; $1000</p>
+        <p class="stat-label">Total cost<br>(&lt; $70 / DoF)</p>
+      </div>
+      <div class="column has-text-centered stat-card">
+        <p class="stat-number">6:1</p>
+        <p class="stat-label">Gear ratio<br>(highly backdrivable)</p>
+      </div>
+      <div class="column has-text-centered stat-card">
+        <p class="stat-number">9 DoF</p>
+        <p class="stat-label">Tendon-driven,<br>3D-printed</p>
+      </div>
+      <div class="column has-text-centered stat-card">
+        <p class="stat-number">No skins</p>
+        <p class="stat-label">Force from motor<br>current only</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VIDEO ===================== -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Video</h2>
+        <div class="publication-video">
+          <!-- Replace VIDEO_ID with your YouTube ID, or swap in a <video> tag for a local file -->
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID" frameborder="0"
+                  allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+        <p class="has-text-grey is-size-6" style="margin-top:.6rem;">
+          Placeholder — replace <code>VIDEO_ID</code> with your YouTube video ID (or a local file in
+          <code>static/videos/</code>).
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== KEY CONTRIBUTIONS ===================== -->
+<section class="section" style="padding-top:0;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Key Contributions</h2>
+        <div class="columns">
+          <div class="column">
+            <div class="contrib-box">
+              <span class="icon is-large"><i class="fas fa-cube fa-2x"></i></span>
+              <h3 class="title is-5">Open-source 3D-printed hand</h3>
+              <p>An open-source 3D-printed cable-driven dexterous hand, built from commercially available components.</p>
+            </div>
+          </div>
+          <div class="column">
+            <div class="contrib-box">
+              <span class="icon is-large"><i class="fas fa-cogs fa-2x"></i></span>
+              <h3 class="title is-5">Transparent transmission</h3>
+              <p>A tendon-driven, low-friction, low-gear-ratio transmission optimized for torque-sensing transparency.</p>
+            </div>
+          </div>
+          <div class="column">
+            <div class="contrib-box">
+              <span class="icon is-large"><i class="fas fa-microchip fa-2x"></i></span>
+              <h3 class="title is-5">Integrated firmware & software</h3>
+              <p>High-frequency torque sensing with torque control and impedance-based position control.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== METHOD / DESIGN ===================== -->
+<section class="section" style="background:#fafafc;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Design &amp; Method</h2>
+
+        <h3 class="title is-4">Torque-Transparent Tendon Routing</h3>
+        <div class="content has-text-justified">
+          <p>
+            To maximize torque transparency and reduce configuration-dependent bias, tendons are routed through the
+            centers of rotation of the MCP (two DoFs) and PIP joints, eliminating angle/torque coupling from adjacent
+            joints. Each redirection uses polished, lubricated dowel pins; for tight turns, an off-the-shelf
+            miniature-bearing guiderail converts sliding contact into rolling contact.
+          </p>
+        </div>
+        <figure class="image method-figure">
+          <img src="static/images/tendon_pathway.png" alt="Tendon pathway design">
+          <figcaption>Tendon pathway routed through the joint centers of rotation to reduce moment-arm variation and inter-joint coupling.</figcaption>
+        </figure>
+        <figure class="image method-figure">
+          <img src="static/images/tendon_cad.png" alt="Tendon pathway CAD">
+          <figcaption>CAD rendering: guiderails on the wrist flange and palm separate tendons from each other and from other components.</figcaption>
+        </figure>
+
+        <h3 class="title is-4">Low Gear-Ratio 3D-Printed Planetary Gearbox</h3>
+        <div class="content has-text-justified">
+          <p>
+            A low-ratio (6:1) planetary gearbox provides sufficient torque and rigidity while preserving backdrivability.
+            Load is distributed across multiple planet gears; press-fitted ball bearings on the carrier and each planet
+            gear convert internal sliding contact to rolling contact, reducing friction and hysteresis. Gear profiles
+            are generated with a designed 0.15&nbsp;mm backlash to accommodate fused-filament fabrication tolerances.
+          </p>
+        </div>
+        <figure class="image method-figure is-narrow">
+          <img src="static/images/planetary_gear_exploded.png" alt="Planetary gearbox">
+          <figcaption>Exploded view of the low-ratio 3D-printed planetary gearbox.</figcaption>
+        </figure>
+
+        <h3 class="title is-4">Electronics &amp; Firmware</h3>
+        <div class="content has-text-justified">
+          <p>
+            PropHand uses an AS5048A magnetic encoder for joint position and an STM32G431-based B-G431B-ESC1 driver
+            (~$18/unit) for actuation. Custom Field-Oriented-Control (FOC) firmware runs the inner current loop at
+            <strong>4&nbsp;kHz</strong>, providing high-rate torque-axis current ($i_q$) as the primary proprioceptive
+            signal. The board talks to a host over USB, enabling a <strong>200–500&nbsp;Hz</strong> high-level
+            position/torque update rate, directly programmable in Python.
+          </p>
+        </div>
+
+        <h3 class="title is-4">Proprioceptive Force Estimation</h3>
+        <div class="content has-text-justified">
+          <p>
+            Under field-oriented control the motor torque is proportional to torque-axis current, $\tau_m = K_t i_q$,
+            and external contact forces relate to joint torques through the Jacobian transpose. Assuming quasi-static
+            interaction ($\dot q \approx 0,\ \ddot q \approx 0$) and lightweight links, the measured motor torque is
+            attributed to external contact, giving a directly calibrated linear force model:
+          </p>
+          <div class="equation-box">
+            $$ F_{\mathrm{ext}} \approx \frac{G K_t}{R}\, i_q \;\;\Longrightarrow\;\; F_{\mathrm{ext}} \approx K\, i_q $$
+          </div>
+          <p>
+            where the single constant $K$ is fit by least squares from 200 synchronized current/force samples, after
+            which contact force is predicted from torque-axis current alone — with no sensing beyond the motor.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COMPARISON TABLE ===================== -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">How PropHand Compares</h2>
+        <p class="has-text-centered has-text-grey" style="margin-bottom:1.2rem;">
+          A lower gear ratio improves backdrivability; higher force transparency improves feedback control.
+        </p>
+        <div class="table-container">
+          <table class="table is-fullwidth is-hoverable comparison-table">
+            <thead>
+              <tr>
+                <th>Hand</th><th>DoF</th><th>Gear Ratio</th><th>Force Transp.</th><th>Open-Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Allegro Hand</td><td>16</td><td>369:1</td><td>Low (blind)</td><td>No</td></tr>
+              <tr><td>TESOLLO</td><td>20</td><td>100:1</td><td>Low–Medium</td><td>No</td></tr>
+              <tr><td>SharpaWave</td><td>22</td><td>200:1</td><td>Low</td><td>No</td></tr>
+              <tr><td>Wuji Hand</td><td>20</td><td>100:1</td><td>Low–Medium</td><td>No</td></tr>
+              <tr><td>Psyonic</td><td>6</td><td>100:1</td><td>Low–Medium</td><td>No</td></tr>
+              <tr><td>Origami Hand</td><td>21</td><td>15:1</td><td>High (motor current)</td><td>No</td></tr>
+              <tr><td>LEAP Hand</td><td>16</td><td>288:1</td><td>Low (blind)</td><td>Yes</td></tr>
+              <tr><td>RUKA Hand</td><td>15</td><td>288:1</td><td>Low</td><td>Yes</td></tr>
+              <tr><td>ORCA Hand</td><td>17</td><td>288:1</td><td>Low–Medium</td><td>Yes</td></tr>
+              <tr class="ours-row"><td><strong>PropHand (Ours)</strong></td><td><strong>9</strong></td><td><strong>6:1</strong></td><td><strong>High</strong></td><td><strong>Yes</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXPERIMENTS ===================== -->
+<section class="section" style="background:#fafafc;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Experiments</h2>
+
+        <!-- setups -->
+        <div class="columns is-centered">
+          <div class="column is-half has-text-centered">
+            <figure class="image setup-figure">
+              <img src="static/images/force_estimation_setup.png" alt="Force estimation setup">
+              <figcaption>(a) Force-estimation setup: calibrated masses suspended from the fingertip.</figcaption>
+            </figure>
+          </div>
+          <div class="column is-half has-text-centered">
+            <figure class="image setup-figure">
+              <img src="static/images/force_control_setup.png" alt="Force control setup">
+              <figcaption>(b) Force-control setup: the finger regulates contact force against an F/T sensor.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- estimation results -->
+        <h3 class="title is-4">Force Estimation Accuracy</h3>
+        <div class="content has-text-justified">
+          <p>
+            Across nine unseen loads (150–350&nbsp;g), PropHand estimates contact force from torque-axis current alone
+            with a mean percentage error of <strong>6.81%</strong>. Under a fixed 275&nbsp;g load repeated eight times,
+            the estimate has a standard deviation of <strong>0.08&nbsp;N</strong> and a coefficient of variation of
+            <strong>3.0%</strong>.
+          </p>
+        </div>
+        <div class="columns">
+          <div class="column">
+            <div class="table-container">
+              <table class="table is-fullwidth is-narrow result-table">
+                <caption>Random-mass generalization</caption>
+                <thead>
+                  <tr><th>Mass (g)</th><th>Target (N)</th><th>Est. (N)</th><th>Err (%)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>150</td><td>1.47</td><td>1.29</td><td>12.33</td></tr>
+                  <tr><td>175</td><td>1.72</td><td>1.36</td><td>20.78</td></tr>
+                  <tr><td>200</td><td>1.96</td><td>1.81</td><td>7.75</td></tr>
+                  <tr><td>225</td><td>2.21</td><td>2.02</td><td>8.34</td></tr>
+                  <tr><td>250</td><td>2.45</td><td>2.46</td><td>0.31</td></tr>
+                  <tr><td>275</td><td>2.70</td><td>2.60</td><td>3.75</td></tr>
+                  <tr><td>300</td><td>2.94</td><td>2.73</td><td>7.31</td></tr>
+                  <tr><td>325</td><td>3.19</td><td>3.18</td><td>0.26</td></tr>
+                  <tr><td>350</td><td>3.43</td><td>3.45</td><td>0.48</td></tr>
+                  <tr class="ours-row"><td colspan="3"><strong>Mean Percentage Error</strong></td><td><strong>6.81</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="column">
+            <div class="table-container">
+              <table class="table is-fullwidth is-narrow result-table">
+                <caption>Repeatability @ 275&nbsp;g (2.70&nbsp;N)</caption>
+                <thead>
+                  <tr><th>Target (N)</th><th>Est. (N)</th><th>Err (%)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>2.70</td><td>2.76</td><td>2.25</td></tr>
+                  <tr><td>2.70</td><td>2.61</td><td>3.10</td></tr>
+                  <tr><td>2.70</td><td>2.80</td><td>3.77</td></tr>
+                  <tr><td>2.70</td><td>2.65</td><td>1.85</td></tr>
+                  <tr><td>2.70</td><td>2.78</td><td>3.14</td></tr>
+                  <tr><td>2.70</td><td>2.66</td><td>1.40</td></tr>
+                  <tr><td>2.70</td><td>2.81</td><td>4.01</td></tr>
+                  <tr><td>2.70</td><td>2.64</td><td>2.26</td></tr>
+                  <tr class="ours-row"><td colspan="2"><strong>Std / CV</strong></td><td><strong>0.08 N / 3.0%</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- control results -->
+        <h3 class="title is-4">Force Control Accuracy</h3>
+        <div class="content has-text-justified">
+          <p>
+            Using only motor-current proprioception for feedback (the F/T sensor is used solely for evaluation),
+            PropHand regulates target contact forces from 0.5 to 4.0&nbsp;N with a mean steady-state error of
+            <strong>2.94%</strong>.
+          </p>
+        </div>
+        <div class="columns is-vcentered">
+          <div class="column is-half">
+            <div class="table-container">
+              <table class="table is-fullwidth is-narrow result-table">
+                <caption>Force control at convergence</caption>
+                <thead>
+                  <tr><th>Target (N)</th><th>Trial 1</th><th>Trial 2</th><th>Trial 3</th><th>Err (%)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>0.50</td><td>0.517</td><td>0.503</td><td>0.522</td><td>2.80</td></tr>
+                  <tr><td>1.00</td><td>0.945</td><td>1.101</td><td>1.064</td><td>7.33</td></tr>
+                  <tr><td>1.50</td><td>1.445</td><td>1.489</td><td>1.506</td><td>1.60</td></tr>
+                  <tr><td>2.00</td><td>1.946</td><td>2.047</td><td>1.978</td><td>2.05</td></tr>
+                  <tr><td>2.50</td><td>2.442</td><td>2.453</td><td>2.639</td><td>3.25</td></tr>
+                  <tr><td>3.00</td><td>2.944</td><td>3.062</td><td>2.980</td><td>1.53</td></tr>
+                  <tr><td>3.50</td><td>3.440</td><td>3.415</td><td>3.477</td><td>1.60</td></tr>
+                  <tr><td>4.00</td><td>3.947</td><td>4.217</td><td>4.133</td><td>3.36</td></tr>
+                  <tr class="ours-row"><td colspan="4"><strong>Mean Percentage Error</strong></td><td><strong>2.94</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="column is-half has-text-centered">
+            <figure class="image">
+              <img src="static/images/force_control_0.5.png" alt="Force control convergence to 0.5 N">
+              <figcaption>Convergence to a 0.5&nbsp;N target: measured force, motor angle, and motor current (top to bottom).</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TASK DEMOS ===================== -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Task Demonstrations</h2>
+        <p class="has-text-centered has-text-grey" style="margin-bottom:1.4rem;">
+          Behaviors enabled by high backdrivability and high-frequency torque sensing / control.
+        </p>
+        <div class="columns is-multiline">
+          <div class="column is-half">
+            <div class="demo-card">
+              <img src="static/images/nut_turning.jpg" alt="Nut turning">
+              <div class="demo-cap"><strong>Nut turning</strong> — continuous spinning up to 8&nbsp;Hz with minimal loss of contact.</div>
+            </div>
+          </div>
+          <div class="column is-half">
+            <div class="demo-card">
+              <img src="static/images/cup_grasp.jpg" alt="Compliant cup grasp">
+              <div class="demo-cap"><strong>Compliant cup grasp</strong> — holds a flexible cup with no visible deformation.</div>
+            </div>
+          </div>
+          <div class="column is-half">
+            <div class="demo-card">
+              <img src="static/images/keyboard_tap.jpg" alt="Keyboard tapping">
+              <div class="demo-cap"><strong>Keyboard tapping</strong> — rapid cyclic motion up to 12&nbsp;Hz, gentle enough to avoid damage.</div>
+            </div>
+          </div>
+          <div class="column is-half">
+            <div class="demo-card">
+              <img src="static/images/disturbance_avoidance.jpg" alt="Disturbance avoidance">
+              <div class="demo-cap"><strong>Disturbance avoidance</strong> — perceives a light brush touch and reflexively retracts.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BIBTEX ===================== -->
+<section class="section" id="BibTeX" style="background:#fafafc;">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">BibTeX</h2>
+    <pre class="bibtex-box"><code>@inproceedings{zhang2026prophand,
+  title     = {PropHand: A Force-Aware Open-Source Dexterous Robot Hand},
+  author    = {Zhang, Qiushi and Zhang, Xilin and Ichnowski, Jeffrey},
+  booktitle = {IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  year      = {2026}
+}</code></pre>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8 has-text-centered">
+        <p>
+          Website template based on the
+          <a href="https://github.com/nerfies/nerfies.github.io" target="_blank">Nerfies</a> project page.
+          This work is licensed under a
+          <a href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0 License</a>.
+        </p>
+        <p class="has-text-grey is-size-7" style="margin-top:.5rem;">© 2026 PropHand · Carnegie Mellon University</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
