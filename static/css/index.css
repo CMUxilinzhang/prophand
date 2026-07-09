@@ -78,7 +78,7 @@ body {
   font-weight: 700;
   letter-spacing: -0.5px;
   color: var(--cmu-red);
-  margin-bottom: .4rem !important;
+  margin-bottom: 1.5rem !important;
 }
 
 .publication-subtitle {
@@ -90,6 +90,7 @@ body {
 .publication-authors { margin-bottom: .5rem; }
 .publication-authors .author-block { margin: 0 .15rem; }
 .publication-authors a { color: var(--cmu-red); font-weight: 600; }
+.publication-authors a.author-bold { font-weight: 800; }
 .publication-authors a:hover { text-decoration: underline; }
 
 .publication-venue { margin: 1rem 0 .5rem; }
@@ -218,14 +219,17 @@ body {
   border-radius: 10px;
   box-shadow: 0 6px 20px rgba(0,0,0,.1);
 }
+.method-figure img { display: block; margin: 0 auto; }
 .method-figure.is-narrow img { max-width: 480px; }
 figcaption {
   color: var(--muted);
   font-size: .9rem;
   margin-top: .6rem;
   line-height: 1.4;
+  text-align: center;
 }
-.setup-figure img { max-height: 360px; width: auto; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.1); }
+.setup-figure { text-align: center; }
+.setup-figure img { display: block; margin: 0 auto; max-height: 360px; width: auto; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.1); }
 
 .equation-box {
   background: #fff;
@@ -238,9 +242,10 @@ figcaption {
 
 /* ---------- TABLES ---------- */
 .comparison-table th, .result-table th {
-  background: var(--ink);
-  color: #fff;
+  background: #eef0f4;
+  color: var(--ink);
   border: none !important;
+  border-bottom: 2px solid #d5d8e0 !important;
   font-size: .9rem;
 }
 .comparison-table td, .result-table td { vertical-align: middle; }
