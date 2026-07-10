@@ -305,6 +305,34 @@ tr.ours-row td { color: var(--cmu-red-dark); }
   border-left: 5px solid var(--cmu-red);
 }
 
+/* ---------- AFFILIATIONS ---------- */
+.affiliations { padding: 2.8rem 1.5rem 1.6rem; background: #fff; }
+.affiliations-label {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 1.4rem;
+}
+.logo-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5rem;
+  flex-wrap: wrap;
+}
+.logo-strip img {
+  height: 88px;
+  width: auto;
+  transition: transform .18s ease;
+}
+.logo-strip a:hover img { transform: translateY(-3px); }
+@media screen and (max-width: 768px) {
+  .logo-strip { gap: 2.2rem; }
+  .logo-strip img { height: 64px; }
+}
+
 /* ---------- FOOTER (tartan) ---------- */
 .footer {
   position: relative;
