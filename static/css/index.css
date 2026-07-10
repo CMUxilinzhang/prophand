@@ -89,10 +89,10 @@ body {
 
 .publication-authors { margin-bottom: .5rem; }
 .publication-authors .author-block { margin: 0 .15rem; }
-.publication-authors a { color: var(--cmu-red); font-weight: 600; }
-.publication-authors a.author-bold { font-weight: 800; }
-.publication-authors .author-plain { color: var(--ink); font-weight: 800; }
-.publication-authors a:hover { text-decoration: underline; }
+.publication-authors a { color: var(--ink); font-weight: 400; }
+.publication-authors a.author-bold { font-weight: 400; }
+.publication-authors .author-plain { color: var(--ink); font-weight: 400; }
+.publication-authors a:hover { color: var(--cmu-red); text-decoration: underline; }
 
 .publication-venue { margin: 1rem 0 .5rem; }
 .venue-badge {
