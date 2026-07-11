@@ -1,38 +1,12 @@
-/* ===== PropHand project page — Carnegie Mellon tartan theme ===== */
+/* ===== PropHand project page — clean academic theme ===== */
 
 :root {
-  --cmu-red:      #C41230;   /* Carnegie Red (official) */
+  --cmu-red:      #C41230;   /* Carnegie Red (official accent) */
   --cmu-red-dark: #8f0c22;
-  --cmu-green:    #0b6b3a;   /* tartan green */
-  --cmu-green-dk: #064a28;
-  --cmu-gold:     #C9A227;   /* thin tartan line */
   --ink:          #1f2430;
   --muted:        #5f6672;
-}
-
-/* ---------- CMU TARTAN PATTERN ----------
-   Built from crossing red/green blocks with black + gold/white sett lines,
-   plus a faint diagonal twill. Reusable via .tartan (full) / opacity overlays. */
-.tartan {
-  background-color: var(--cmu-red-dark);
-  background-image:
-    /* diagonal twill texture */
-    repeating-linear-gradient(45deg,
-      rgba(255,255,255,.05) 0 2px, transparent 2px 5px),
-    /* green vertical blocks */
-    repeating-linear-gradient(90deg,
-      transparent 0 104px, rgba(11,107,58,.85) 104px 148px, transparent 148px 208px),
-    /* green horizontal blocks */
-    repeating-linear-gradient(0deg,
-      transparent 0 104px, rgba(11,107,58,.85) 104px 148px, transparent 148px 208px),
-    /* black + gold sett lines — vertical */
-    repeating-linear-gradient(90deg,
-      transparent 0 40px, rgba(0,0,0,.34) 40px 50px, transparent 50px 58px,
-      rgba(201,162,39,.55) 58px 61px, transparent 61px 104px),
-    /* black + gold sett lines — horizontal */
-    repeating-linear-gradient(0deg,
-      transparent 0 40px, rgba(0,0,0,.34) 40px 50px, transparent 50px 58px,
-      rgba(201,162,39,.55) 58px 61px, transparent 61px 104px);
+  --paper:        #ffffff;
+  --line:         #e7e9ee;
 }
 
 html { scroll-behavior: smooth; }
@@ -40,37 +14,20 @@ html { scroll-behavior: smooth; }
 body {
   font-family: 'Noto Sans', 'Google Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--ink);
+  background: var(--paper);
 }
 
 .title, .subtitle, .publication-title { font-family: 'Google Sans', 'Noto Sans', sans-serif; }
 
-/* thin tartan strip pinned at the very top of the page */
-.tartan-strip {
-  height: 12px;
+/* thin solid accent bar at the very top of the page */
+.accent-bar {
+  height: 4px;
   width: 100%;
-}
-.tartan-strip { /* reuse tartan */
-  background-color: var(--cmu-red-dark);
-  background-image:
-    repeating-linear-gradient(90deg, transparent 0 26px, rgba(0,0,0,.34) 26px 32px, transparent 32px 37px, rgba(201,162,39,.6) 37px 39px, transparent 39px 66px),
-    repeating-linear-gradient(0deg, rgba(11,107,58,.9) 0 6px, transparent 6px 12px);
-  background-size: 66px 12px, 100% 12px;
+  background: var(--cmu-red);
 }
 
 /* ---------- HERO ---------- */
-.hero { position: relative; overflow: hidden; }
-.hero::before {
-  content: "";
-  position: absolute; inset: 0;
-  background-color: var(--cmu-red-dark);
-  background-image:
-    repeating-linear-gradient(90deg, transparent 0 104px, rgba(11,107,58,.85) 104px 148px, transparent 148px 208px),
-    repeating-linear-gradient(0deg, transparent 0 104px, rgba(11,107,58,.85) 104px 148px, transparent 148px 208px),
-    repeating-linear-gradient(90deg, transparent 0 40px, rgba(0,0,0,.34) 40px 50px, transparent 50px 58px, rgba(201,162,39,.55) 58px 61px, transparent 61px 104px),
-    repeating-linear-gradient(0deg, transparent 0 40px, rgba(0,0,0,.34) 40px 50px, transparent 50px 58px, rgba(201,162,39,.55) 58px 61px, transparent 61px 104px);
-  opacity: .10;
-  pointer-events: none;
-}
+.hero { position: relative; overflow: hidden; background: var(--paper); }
 .hero .hero-body, .hero .container { position: relative; z-index: 1; }
 .hero-body { padding: 3rem 1.5rem 1.5rem; }
 
@@ -124,26 +81,16 @@ body {
   transform: translateY(-2px);
   color: #fff;
 }
-.publication-links .link-block:nth-child(3) .button:hover { background: var(--cmu-green); }
-
-/* ---------- SECTION TITLES: tartan underline ---------- */
+/* ---------- SECTION TITLES: solid accent underline ---------- */
 .section .title.is-3 {
   display: inline-block;
   padding-bottom: .35rem;
-  border-bottom: 4px solid var(--cmu-red);
-  position: relative;
-}
-.section .title.is-3::after {
-  content: "";
-  position: absolute; left: 0; bottom: -4px;
-  width: 46%; height: 4px;
-  background: var(--cmu-green);
+  border-bottom: 3px solid var(--cmu-red);
 }
 .columns.has-text-centered .title.is-3 { margin-left: auto; margin-right: auto; }
 
 /* ---------- TEASER ---------- */
 .hero.teaser { padding-bottom: 1rem; }
-.hero.teaser::before { opacity: .06; }
 .teaser-img {
   display: block;
   max-width: 100%;
@@ -164,21 +111,10 @@ body {
 }
 .teaser-cap { text-align: center; margin-top: .4rem; font-weight: 600; color: var(--muted); }
 
-/* ---------- HIGHLIGHTS (full tartan band) ---------- */
+/* ---------- HIGHLIGHTS (clean solid band) ---------- */
 .highlight-section {
-  position: relative;
   padding: 2.4rem 1.5rem;
-  background-color: var(--cmu-red-dark);
-  background-image:
-    repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 2px, transparent 2px 5px),
-    repeating-linear-gradient(90deg, transparent 0 104px, rgba(11,107,58,.9) 104px 148px, transparent 148px 208px),
-    repeating-linear-gradient(0deg, transparent 0 104px, rgba(11,107,58,.9) 104px 148px, transparent 148px 208px),
-    repeating-linear-gradient(90deg, transparent 0 40px, rgba(0,0,0,.38) 40px 50px, transparent 50px 58px, rgba(201,162,39,.6) 58px 61px, transparent 61px 104px),
-    repeating-linear-gradient(0deg, transparent 0 40px, rgba(0,0,0,.38) 40px 50px, transparent 50px 58px, rgba(201,162,39,.6) 58px 61px, transparent 61px 104px);
-}
-.highlight-section::before {
-  content: ""; position: absolute; inset: 0;
-  background: rgba(20,10,12,.42);
+  background-color: var(--ink);
 }
 .highlight-section .container { position: relative; z-index: 1; }
 .highlight-section .stat-card { color: #fff; }
@@ -186,11 +122,10 @@ body {
   font-family: 'Google Sans', sans-serif;
   font-size: 2.4rem;
   font-weight: 700;
-  color: #ffd24a;
+  color: #ff8a8a;
   line-height: 1.1;
-  text-shadow: 0 2px 6px rgba(0,0,0,.4);
 }
-.stat-label { color: #f3f4f6; font-size: .95rem; margin-top: .3rem; }
+.stat-label { color: #d7dae1; font-size: .95rem; margin-top: .3rem; }
 
 /* ---------- CONTRIBUTIONS ---------- */
 .contrib-box {
@@ -205,13 +140,9 @@ body {
   transition: transform .18s ease, box-shadow .18s ease;
 }
 .contrib-box:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,.1); }
-.contrib-box:nth-child(1) { }
 .contrib-box .icon { color: var(--cmu-red); margin-bottom: .6rem; }
 .contrib-box .title { margin-bottom: .5rem; }
 .contrib-box p { color: var(--muted); }
-/* alternate accent on middle card */
-.columns .column:nth-child(2) .contrib-box { border-top-color: var(--cmu-green); }
-.columns .column:nth-child(2) .contrib-box .icon { color: var(--cmu-green); }
 
 /* ---------- METHOD FIGURES ---------- */
 .method-figure { margin: 1.5rem auto; text-align: center; }
@@ -276,7 +207,6 @@ tr.ours-row td { color: var(--cmu-red-dark); }
 .demo-card video { width: 100%; height: 260px; object-fit: cover; display: block; background: #000; }
 .demo-cap { padding: .9rem 1rem; color: var(--muted); font-size: .95rem; }
 .demo-cap strong { color: var(--ink); }
-.columns.is-multiline .column:nth-child(even) .demo-card { border-bottom-color: var(--cmu-green); }
 
 /* ---------- VIDEO ---------- */
 .publication-video {
@@ -334,27 +264,15 @@ tr.ours-row td { color: var(--cmu-red-dark); }
   .logo-strip img { height: 64px; }
 }
 
-/* ---------- FOOTER (tartan) ---------- */
+/* ---------- FOOTER (clean) ---------- */
 .footer {
-  position: relative;
-  border-top: 4px solid var(--cmu-gold);
-  padding: 2.8rem 1.5rem;
-  background-color: var(--cmu-red-dark);
-  background-image:
-    repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 2px, transparent 2px 5px),
-    repeating-linear-gradient(90deg, transparent 0 104px, rgba(11,107,58,.9) 104px 148px, transparent 148px 208px),
-    repeating-linear-gradient(0deg, transparent 0 104px, rgba(11,107,58,.9) 104px 148px, transparent 148px 208px),
-    repeating-linear-gradient(90deg, transparent 0 40px, rgba(0,0,0,.38) 40px 50px, transparent 50px 58px, rgba(201,162,39,.6) 58px 61px, transparent 61px 104px),
-    repeating-linear-gradient(0deg, transparent 0 40px, rgba(0,0,0,.38) 40px 50px, transparent 50px 58px, rgba(201,162,39,.6) 58px 61px, transparent 61px 104px);
+  border-top: 1px solid var(--line);
+  padding: 2.6rem 1.5rem;
+  background: #fafbfc;
 }
-.footer::before {
-  content: ""; position: absolute; inset: 0;
-  background: rgba(20,10,12,.55);
-}
-.footer .container { position: relative; z-index: 1; }
-.footer, .footer p { color: #f3f4f6; }
-.footer a { color: #ffd24a; font-weight: 600; }
-.footer a:hover { color: #fff; }
+.footer, .footer p { color: var(--muted); }
+.footer a { color: var(--cmu-red); font-weight: 600; }
+.footer a:hover { color: var(--cmu-red-dark); text-decoration: underline; }
 
 /* ---------- RESPONSIVE ---------- */
 @media screen and (max-width: 768px) {
